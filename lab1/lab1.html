@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа 1 - Ознакомление с XSS уязвимостями</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <div class="newspaper-container">
+        <!-- Ссылка на главную -->
+        <div class="home-link-container">
+            <a href="../index.html" class="home-link">← Вернуться на главную страницу</a>
+        </div>
+
+        <!-- Раздел Теория -->
+        <section class="theory-section">
+            <h2 class="section-title">Теория</h2>
+
+            <article class="article-block">
+                <h3 class="article-subtitle">Виды атак межсайтового скриптинга</h3>
+                <p class="article-text">
+                    Давайте подробнее раскроем виды атак для понимания методов их эксплуатации. Каждый тип 
+                    XSS-уязвимости имеет свои характерные признаки и методы обнаружения, которые необходимо 
+                    понимать для эффективного выявления и эксплуатации уязвимостей в процессе тестирования 
+                    безопасности веб-приложений.
+                </p>
+
+                <div class="xss-types-grid">
+                    <div class="xss-type-card">
+                        <h4 class="xss-type-title">Хранимый XSS (Stored XSS)</h4>
+                        <p class="xss-type-text">
+                            <strong>Механизм работы:</strong> Вредоносный скрипт сохраняется в базе данных сервера 
+                            и выполняется каждый раз, когда пользователь обращается к зараженной странице.
+                        </p>
+                        <p class="xss-type-text">
+                            <strong>Где искать:</strong> Поля комментариев, форумы, гостевые книги, профили 
+                            пользователей, любые формы, где данные сохраняются и затем отображаются другим 
+                            пользователям.
+                        </p>
+                        <p class="xss-type-text">
+                            <strong>Признаки в коде:</strong> Отсутствие валидации входных данных перед сохранением 
+                            в БД, прямой вывод данных из БД без экранирования HTML-специальных символов. Например:
+                            <code>&lt;div&gt;{$comment}&lt;/div&gt;</code> вместо безопасного 
+                            <code>htmlspecialchars($comment)</code>.
+                        </p>
+                        <p class="xss-type-text">
+                            <strong>Пример эксплуатации:</strong> Внедрение скрипта через форму комментария: 
+                            <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code>. После сохранения этот скрипт 
+                            будет выполняться у всех посетителей страницы.
+                        </p>
+                    </div>
+
+                    <div class="xss-type-card">
+                        <h4 class="xss-type-title">Отраженный XSS (Reflected XSS)</h4>
+                        <p class="xss-type-text">
+                            <strong>Механизм работы:</strong> Вредоносный код передается через параметры HTTP-запроса 
+                            и немедленно отражается в ответе сервера без сохранения в базе данных.
+                        </p>
+                        <p class="xss-type-text">
+                            <strong>Где искать:</strong> Параметры URL (GET), поля поиска, страницы ошибок, 
+                            любые места, где данные из запроса выводятся на страницу. Обращайте внимание на 
+                            параметры вида <code>?search=...&amp;query=...&amp;message=...</code>
+                        </p>
+                        <p class="xss-type-text">
+                            <strong>Признаки в коде:</strong> Прямое использование данных из <code>$_GET</code>, 
+                            <code>$_POST</code> или <code>$_REQUEST</code> без фильтрации. Например: 
+                            <code>echo "Результаты поиска: " . $_GET['q'];</code>
+                        </p>
+                        <p class="xss-type-text">
+                            <strong>Пример эксплуатации:</strong> URL вида 
+                            <code>site.com/search?q=&lt;script&gt;alert(document.cookie)&lt;/script&gt;</code>. 
+                            Злоумышленник может отправить такую ссылку жертве через фишинг.
+                        </p>
+                    </div>
+
+                    <div class="xss-type-card">
+                        <h4 class="xss-type-title">DOM-based XSS</h4>
+                        <p class="xss-type-text">
+                            <strong>Механизм работы:</strong> Уязвимость возникает при обработке данных JavaScript-кодом 
+                            на стороне клиента, когда данные из недоверенного источника записываются в DOM.
+                        </p>
+                        <p class="xss-type-text">
+                            <strong>Где искать:</strong> JavaScript-код, работающий с <code>window.location</code>, 
+                            <code>document.URL</code>, <code>document.referrer</code>, параметрами хэша URL 
+                            (<code>window.location.hash</code>).
+                        </p>
+                        <p class="xss-type-text">
+                            <strong>Признаки в коде:</strong> Использование опасных функций как <code>innerHTML</code>, 
+                            <code>document.write()</code>, <code>eval()</code> с непроверенными данными. Например: 
+                            <code>document.getElementById('output').innerHTML = location.hash.substring(1);</code>
+                        </p>
+                        <p class="xss-type-text">
+                            <strong>Пример эксплуатации:</strong> URL с хэшем: 
+                            <code>site.com/page#&lt;img src=x onerror=alert('XSS')&gt;</code>. 
+                            Код выполняется полностью на стороне клиента без участия сервера.
+                        </p>
+                    </div>
+                </div>
+
+                <p class="article-text">
+                    <strong>Методы тестирования на XSS:</strong>
+                </p>
+                <p class="article-text">
+                    Для выявления XSS-уязвимостей используются различные тестовые векторы атак. Начните с простых 
+                    вариантов: <code>&lt;script&gt;alert(1)&lt;/script&gt;</code>, затем попробуйте обойти фильтры 
+                    с помощью альтернативных техник, таких как <code>&lt;img src=x onerror=alert(1)&gt;</code>, 
+                    <code>&lt;svg onload=alert(1)&gt;</code>, или <code>&lt;body onload=alert(1)&gt;</code>.
+                </p>
+                <p class="article-text">
+                    Важно проверять, как приложение обрабатывает специальные символы. Попробуйте экранировать кавычки 
+                    разными способами, использовать кодирование URL или HTML-entities. Изучите исходный код страницы 
+                    через "Просмотр кода страницы" в браузере, чтобы понять, где и как ваш ввод отображается в HTML.
+                </p>
+                <p class="article-text">
+                    Обратите внимание на контекст внедрения: находится ли ваш ввод внутри HTML-тега, внутри атрибута, 
+                    внутри JavaScript-кода или CSS. Для каждого контекста требуются разные векторы атак. Например, 
+                    если ваш ввод попадает в атрибут <code>value</code>, попробуйте закрыть атрибут и тег: 
+                    <code>" onload="alert(1)</code>.
+                </p>
+            </article>
+        </section>
+
+        <!-- Описание хода работы -->
+        <section class="labs-section">
+            <h2 class="section-title">Описание хода работы при выполнении лабораторной работы 1</h2>
+            
+            <p class="article-text">
+                При открытии уязвимого сайта вам будет предоставлен доступ к веб-приложению, содержащему 
+                различные типы XSS-уязвимостей. Ваша задача - самостоятельно обнаружить и эксплуатировать 
+                эти уязвимости, применяя полученные теоретические знания на практике.
+            </p>
+
+            <p class="article-text centered-bold">
+                Для доступа к уязвимому сайту пройдите тестирование по изученной теории.
+            </p>
+
+            <div class="test-button-container">
+                <a href="test.html" class="test-button">Тестирование</a>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
+
+

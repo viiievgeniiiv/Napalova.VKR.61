@@ -1,0 +1,438 @@
+/* Общие стили */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background-color: #F5F2E8;
+    color: #000000;
+    line-height: 1.8;
+    padding: 40px 20px;
+}
+
+code {
+    background-color: #e8e8e8;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.95em;
+}
+
+/* Контейнер газеты */
+.newspaper-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 60px 70px;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Главный заголовок */
+.main-header {
+    text-align: center;
+    border-top: 3px solid #000000;
+    border-bottom: 5px solid #000000;
+    padding: 25px 0;
+    margin-bottom: 60px;
+}
+
+.main-title {
+    font-family: 'Georgia', serif;
+    font-size: 72px;
+    font-weight: 900;
+    color: #000000;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin: 0;
+    word-wrap: break-word;
+}
+
+/* Секции */
+.theory-section,
+.labs-section {
+    margin-bottom: 70px;
+}
+
+/* Подзаголовки секций */
+.section-title {
+    font-family: 'Georgia', serif;
+    font-size: 48px;
+    font-weight: bold;
+    color: #000000;
+    text-align: left;
+    margin-bottom: 40px;
+    padding-bottom: 15px;
+    border-bottom: 4px double #000000;
+    letter-spacing: 2px;
+}
+
+/* Блоки статей */
+.article-block {
+    margin-bottom: 50px;
+}
+
+/* Подзаголовки статей */
+.article-subtitle {
+    font-family: 'Georgia', serif;
+    font-size: 32px;
+    font-weight: bold;
+    color: #000000;
+    margin-bottom: 25px;
+    text-align: left;
+    border-bottom: 2px solid #000000;
+    padding-bottom: 10px;
+}
+
+/* Основной текст - сплошной */
+.article-text {
+    font-size: 18px;
+    text-align: justify;
+    margin-bottom: 20px;
+    color: #000000;
+    line-height: 1.8;
+}
+
+/* Списки */
+.protection-list {
+    margin-left: 30px;
+    margin-bottom: 25px;
+    font-size: 18px;
+}
+
+.protection-list li {
+    margin-bottom: 15px;
+    color: #000000;
+}
+
+/* Сетка типов XSS - ПАРАЛЛЕЛЬНО (3 колонки) */
+.xss-types-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 30px;
+    margin-bottom: 40px;
+}
+
+/* Карточки типов XSS */
+.xss-type-card {
+    background-color: #fafafa;
+    border: 3px solid #000000;
+    padding: 25px 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.xss-type-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.xss-type-title {
+    font-family: 'Georgia', serif;
+    font-size: 22px;
+    font-weight: bold;
+    color: #000000;
+    margin-bottom: 18px;
+    text-align: center;
+    border-bottom: 2px solid #000000;
+    padding-bottom: 12px;
+}
+
+.xss-type-text {
+    font-size: 17px;
+    text-align: justify;
+    color: #000000;
+    line-height: 1.7;
+}
+
+/* Примеры защиты - ПАРАЛЛЕЛЬНО (2 колонки) */
+.protection-examples {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 50px;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    padding: 30px 0;
+}
+
+.protection-example {
+    text-align: center;
+}
+
+.protection-image {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    border: 3px solid #000000;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.image-caption {
+    font-family: 'Georgia', serif;
+    font-size: 20px;
+    font-weight: bold;
+    color: #000000;
+    margin-top: 18px;
+    font-style: italic;
+}
+
+/* Кнопки лабораторных работ - ПАРАЛЛЕЛЬНО */
+.lab-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin-top: 50px;
+    flex-wrap: nowrap;
+}
+
+.lab-button-form {
+    flex: 1;
+    max-width: 450px;
+}
+
+.lab-button {
+    background-color: #ffcfab;
+    color: #000000;
+    font-family: 'Georgia', serif;
+    font-size: 22px;
+    font-weight: bold;
+    padding: 25px 30px;
+    border: 4px solid #000000;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    width: 100%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.lab-button:hover {
+    background-color: #000000;
+    color: #ffcfab;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    transform: translateY(-3px);
+}
+
+/* Текст перед примерами */
+.article-text[style*="margin-top"] {
+    text-align: center;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+/* Адаптивность */
+@media (max-width: 1200px) {
+    .newspaper-container {
+        padding: 50px 40px;
+    }
+
+    .main-title {
+        font-size: 64px;
+    }
+
+    .section-title {
+        font-size: 42px;
+    }
+
+    .article-subtitle {
+        font-size: 28px;
+    }
+
+    .article-text {
+        font-size: 17px;
+    }
+
+    .xss-types-grid {
+        gap: 25px;
+    }
+
+    .lab-buttons {
+        gap: 40px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .main-title {
+        font-size: 56px;
+    }
+
+    .section-title {
+        font-size: 38px;
+    }
+}
+
+@media (max-width: 768px) {
+    .newspaper-container {
+        padding: 40px 30px;
+    }
+
+    .main-title {
+        font-size: 48px;
+        letter-spacing: 2px;
+    }
+
+    .section-title {
+        font-size: 34px;
+    }
+
+    .article-subtitle {
+        font-size: 26px;
+    }
+
+    .article-text {
+        font-size: 16px;
+    }
+
+    .xss-types-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .protection-examples {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .lab-buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+    }
+
+    .lab-button-form {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .lab-button {
+        font-size: 20px;
+        padding: 22px 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 20px 10px;
+    }
+
+    .newspaper-container {
+        padding: 30px 20px;
+    }
+
+    .main-title {
+        font-size: 36px;
+        letter-spacing: 1px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .article-subtitle {
+        font-size: 22px;
+    }
+
+    .article-text {
+        font-size: 15px;
+    }
+
+    .lab-button {
+        font-size: 18px;
+        padding: 20px 20px;
+    }
+
+    .xss-type-title {
+        font-size: 20px;
+    }
+
+    .xss-type-text {
+        font-size: 15px;
+    }
+
+    .image-caption {
+        font-size: 18px;
+    }
+}
+
+/* Дополнительные газетные элементы */
+.article-block > .article-text:not(:first-child) {
+    margin-top: 20px;
+}
+
+/* Жирный текст */
+strong {
+    font-weight: bold;
+    color: #000000;
+}
+
+/* Упорядоченный список */
+ol {
+    font-weight: normal;
+}
+
+/* Ссылка на главную страницу */
+.home-link-container {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #cccccc;
+}
+
+.home-link {
+    font-family: 'Georgia', serif;
+    font-size: 18px;
+    color: #000000;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.home-link:hover {
+    color: #666666;
+    text-decoration: underline;
+}
+
+/* Центрированный жирный текст */
+.centered-bold {
+    text-align: center;
+    font-weight: bold;
+    font-size: 20px;
+    margin: 30px 0;
+}
+
+/* Контейнер кнопки тестирования */
+.test-button-container {
+    text-align: center;
+    margin: 40px 0;
+}
+
+/* Кнопка тестирования */
+.test-button {
+    background-color: #ffcfab;
+    color: #000000;
+    font-family: 'Georgia', serif;
+    font-size: 22px;
+    font-weight: bold;
+    padding: 20px 50px;
+    border: 4px solid #000000;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.test-button:hover {
+    background-color: #000000;
+    color: #ffcfab;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* Ссылки для кнопок лабораторных */
+.lab-button-link {
+    text-decoration: none;
+}
